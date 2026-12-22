@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Drifting Huskarl — original game</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #080b11; color: #d6dfec; font: 13px/1.4 system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; align-items: center; }
+    .stage { position: relative; width: min(100vw, calc((100vh - 68px) * 4 / 3), 1024px); aspect-ratio: 4 / 3; background: #000; }
+    #canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #spinner { position: absolute; top: 45%; left: 0; width: 100%; text-align: center; pointer-events: none; }
+    #spinner.pending::after, #spinner.loading::after { content: 'Loading original game…'; background: #080b11; padding: 12px; }
+    #spinner.error { background: #080b11; padding: 12px; }
+    footer { max-width: 1024px; padding: 7px 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    button, a { color: #d6dfec; } button { background: #1e2a3e; border: 1px solid #5d6f8e; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+    p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Original Drifting Huskarl game">
+    <canvas id="canvas" width="1024" height="768" tabindex="0" aria-label="Drifting Huskarl. Click New Game, then use arrow keys to move and interact."></canvas>
+    <div id="spinner" class="pending" role="status"></div>
+  </main>
+  <footer>
+    <p>Click <strong>New Game</strong>. Arrow keys move and interact. Restore power and reach the helm while keeping food and oxygen.</p>
+    <button type="button" onclick="location.reload()">Restart</button>
+  </footer>
+  <link rel="stylesheet" href="/assets/game-loading.css"><script src="/assets/game-loading.js"></script><script src="loader.js"></script>
+  <script src="vendor/wasmoon.js"></script>
+  <script src="vendor/fflate.js"></script>
+  <script src="canvas-runtime.js"></script>
+<link rel="stylesheet" href="/assets/touch-pad.css">
+<script type="module" src="/assets/touch-pad.js"></script>
+</body>
+</html>
